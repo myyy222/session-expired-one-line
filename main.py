@@ -13,6 +13,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: the entry line must be 1-199 characters of UTF-8 text.
+    assert 1 <= len(LINE) <= 199, f"entry line is {len(LINE)} chars, limit is 199"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
